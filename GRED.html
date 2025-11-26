@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+	<meta charset="UTF-8">
+	<title>Tentukan Gred Pelajar</title>
+	<style> 
+		body {
+			font-family: Arial, sans-serif;
+			margin: 40px;
+		}
+		h2 {
+			color: darkblue;
+		}
+		input {
+			margin: 5px 0;
+		}
+	</style>
+</head>
+<body>
+	<h2>Sistem Penentuan Gred Pelajar</h2>
+	<form id="gredForm">
+		Masukkan markah:
+		<input type="number" id="markah" required> 
+		<input type="submit" value="Semak Gred">
+	</form>
+	
+	<h3 id="output"></h3>
+	
+	<script>
+		document.getElementById("gredForm").addEventListener("submit", function(event) {
+			event.preventDefault(); // elak reload halaman
+			let markah = parseFloat(document.getElementById("markah").value);
+			let gred = "";
+			
+			if (markah >= 80) {
+				gred = "Gred A";
+			} else if (markah >= 65) {
+				gred = "Gred B";
+			} else if (markah >= 50) {
+				gred = "Gred C";
+			} else {
+				gred = "Gagal";
+			}
+			
+			document.getElementById("output").textContent = gred;
+		});
+	</script>
+</body>
+</html>
